@@ -1,0 +1,41 @@
+<h2 class="text-primary mb-4">🧵 Detalle del Producto</h2>
+
+<div class="card shadow-sm border-0 p-4">
+  <h3 class="mb-2">{{ product.nombre }}</h3>
+  <p class="text-muted mb-3">{{ product.proveedor }} · {{ product.categoria }}</p>
+
+  <p><strong>Fecha de ingreso:</strong> {{ product.fechaIngreso }}</p>
+
+  <p><strong>Precio:</strong> <span class="text-success fw-bold">S/ {{ product.precioUnitario | number:'1.2-2' }}</span></p>
+
+  <p>
+    <strong>Stock:</strong>
+    <span 
+      [ngClass]="{ 'text-danger': product.stock < 5, 'text-success': product.stock >= 5 }">
+      {{ product.stock }} unidad(es)
+    </span>
+  </p>
+
+  <div *ngIf="product.stock === 0" class="text-danger fw-semibold mt-2">
+    ⚠️ Producto sin stock disponible
+  </div>
+
+  <div class="mt-4 d-flex gap-2 flex-wrap">
+    <button 
+      class="btn btn-primary"
+      [disabled]="product.stock === 0"
+      (click)="agregarAlCarrito()">
+      🛒 Agregar al carrito
+    </button>
+
+    <a class="btn btn-outline-secondary" routerLink="/fetching">← Volver al inventario</a>
+  </div>
+
+  <!-- ✅ Mensaje visual -->
+  <div 
+    *ngIf="mensaje"
+    class="alert alert-success fade-in mt-3">
+    {{ mensaje }}
+  </div>
+</div>
+

@@ -1,0 +1,85 @@
+/* Tipografía general */
+:host {
+  font-family: 'Inter', sans-serif;
+  color: #1A1A1A;
+}
+
+/* Hero section */
+.hero-section {
+  background-color: #f8f9fa;
+}
+
+.hero-section h1 span {
+  color: #000;
+}
+
+.hero-section .btn-dark {
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Carrusel */
+.carousel img {
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Cards de productos */
+.card {
+  background-color: #111;       /* Fondo oscuro */
+  color: #fff;                  /* Letras blancas */
+  border: none;
+}
+
+.card img {
+  height: 240px;
+  object-fit: cover;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  filter: brightness(90%);
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+.card p {
+  color: #eee;
+}
+
+.btn-outline-dark {
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-outline-dark:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .carousel img {
+    max-height: 250px;
+  }
+}
+
+.card-text,
+.card-text small,
+.card-text.text-muted {
+  color: #fff !important;
+}
+

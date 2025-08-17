@@ -1,0 +1,54 @@
+<div class="container col-md-6 mx-auto mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">Crear cuenta</h2>
+
+      <form (ngSubmit)="registrarUsuario()" #registroForm="ngForm" novalidate>
+        <div class="mb-3">
+          <label for="name" class="form-label">Nombre</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="form-control"
+            [(ngModel)]="usuario.name"
+            required />
+          <div *ngIf="registroForm.submitted && !usuario.name" class="text-danger small mt-1">
+            Este campo es obligatorio
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            [(ngModel)]="usuario.email"
+            required />
+          <div *ngIf="registroForm.submitted && !usuario.email" class="text-danger small mt-1">
+            Este campo es obligatorio
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            [(ngModel)]="usuario.password"
+            required />
+          <div *ngIf="registroForm.submitted && !usuario.password" class="text-danger small mt-1">
+            Este campo es obligatorio
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+      </form>
+    </div>
+  </div>
+</div>
+

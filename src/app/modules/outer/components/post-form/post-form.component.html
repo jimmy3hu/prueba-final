@@ -1,0 +1,10 @@
+<div class="container">
+  <h2>👤 Registrar nuevo cliente</h2>
+  <form #userForm="ngForm" (ngSubmit)="addCustomer(userForm.value)">
+    <input type="text" placeholder="Nombre completo" name="name" ngModel required class="form-control mb-2">
+    <input type="email" placeholder="Correo electrónico" name="email" ngModel required class="form-control mb-2">
+    <input type="tel" placeholder="Teléfono" name="phone" ngModel class="form-control mb-2">
+    <input type="text" placeholder="Dirección de envío" name="address" ngModel class="form-control mb-2">
+    <button class="btn btn-primary">Guardar cliente</button>
+  </form>
+</div>

@@ -1,0 +1,67 @@
+.card {
+  background-color: #801a1a;
+  color: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: none;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-img-top {
+  height: 300px;
+  object-fit: cover;
+  border-bottom: none;
+  filter: brightness(85%);
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.card-text,
+.card-text small,
+.card-text.text-muted {
+  color: #ccc;
+}
+
+/* ✅ Fucsia solo para precios */
+.card .precio,
+.card p.precio,
+.card .price,
+.card p.fw-bold {
+  color: #ff1493 !important;
+  font-weight: bold;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.4em 0.6em;
+  border-radius: 0.4rem;
+  background-color: #fff;
+  color: #000;
+}
+
+.btn-outline-dark {
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  color: #fff;
+  border-color: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.btn-outline-dark:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+.titulo-fucsia {
+  color: #ff1493;
+}

@@ -1,0 +1,90 @@
+<div class="container myTables">
+  <h2 class="fw-bold mb-4 text-center" style="color: #ff1493;">Inventario de Productos</h2>
+
+  <div *ngIf="mensaje" class="alert alert-{{ tipoMensaje }} text-center fw-semibold shadow-sm fade show" role="alert">
+    {{ mensaje }}
+  </div>
+
+  <div class="text-end mb-3">
+    <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#modalAgregar">
+      Añadir nuevo producto
+    </button>
+  </div>
+
+  <table class="table table-hover table-bordered shadow-sm align-middle rounded table-dark">
+    <thead class="table-secondary text-dark text-center">
+      <tr>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Stock</th>
+        <th>Precio (S/.)</th>
+        <th>Proveedor</th>
+        <th>Fecha ingreso</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of productos; trackBy: trackByNombre" class="text-center">
+        <td>{{ item.nombre }}</td>
+        <td>{{ item.categoria }}</td>
+        <td>{{ item.stock }}</td>
+        <td>{{ item.precioUnitario | number:'1.2-2' }}</td>
+        <td>{{ item.proveedor }}</td>
+        <td>{{ item.fechaIngreso }}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-light me-1" (click)="verProducto(item)">Ver</button>
+          <button class="btn btn-sm btn-outline-warning me-1" (click)="editarProducto(item)">Editar</button>
+          <button class="btn btn-sm btn-outline-danger" (click)="eliminarProducto(item.nombre.trim())">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Modal: Agregar Producto -->
+  <div class="modal fade" id="modalAgregar" tabindex="-1" aria-labelledby="modalAgregarLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white shadow-lg">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalAgregarLabel">Nuevo Producto</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form #productoForm="ngForm" (ngSubmit)="agregarProducto(productoForm.value)">
+            <input type="text" class="form-control mb-2" placeholder="Nombre" name="nombre" ngModel required>
+            <input type="text" class="form-control mb-2" placeholder="Categoría" name="categoria" ngModel required>
+            <input type="text" class="form-control mb-2" placeholder="Proveedor" name="proveedor" ngModel>
+            <input type="number" class="form-control mb-2" placeholder="Stock" name="stock" ngModel>
+            <input type="number" class="form-control mb-2" step="0.01" placeholder="Precio (S/.)" name="precioUnitario" ngModel>
+            <input type="date" class="form-control mb-3" name="fechaIngreso" ngModel required>
+            <button type="submit" class="btn btn-success w-100">Guardar producto</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Editar Producto -->
+  <div class="modal fade" id="modalEditar" tabindex="-1" aria-labelledby="modalEditarLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white shadow-lg" *ngIf="productoEditable">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEditarLabel">Editar Producto</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form #editForm="ngForm" (ngSubmit)="guardarEdicion()">
+            <input type="text" class="form-control mb-2" [(ngModel)]="productoEditable.nombre" name="nombre" required>
+            <input type="text" class="form-control mb-2" [(ngModel)]="productoEditable.categoria" name="categoria" required>
+            <input type="text" class="form-control mb-2" [(ngModel)]="productoEditable.proveedor" name="proveedor">
+            <input type="number" class="form-control mb-2" [(ngModel)]="productoEditable.stock" name="stock">
+            <input type="number" class="form-control mb-2" [(ngModel)]="productoEditable.precioUnitario" name="precioUnitario">
+            <input type="date" class="form-control mb-3" [(ngModel)]="productoEditable.fechaIngreso" name="fechaIngreso" required>
+            <button type="submit" class="btn btn-primary w-100">Guardar cambios</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+

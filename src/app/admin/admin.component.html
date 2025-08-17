@@ -1,0 +1,106 @@
+<div class="container myAdmin">
+  <h2 class="fw-bold mb-4 text-center" style="color: #007bff;">Gestión de Usuarios</h2>
+
+  <!-- Mensaje de alerta -->
+  <div *ngIf="mensaje" class="alert alert-{{ tipoMensaje }} text-center">
+    {{ mensaje }}
+  </div>
+
+  <!-- Botón Añadir nuevo usuario -->
+  <div class="text-end mb-3">
+    <button class="btn btn-outline-primary" (click)="abrirFormularioNuevo()">➕ Añadir nuevo usuario</button>
+  </div>
+
+  <!-- Tabla de usuarios -->
+  <table class="table table-hover table-bordered shadow-sm align-middle rounded table-dark">
+    <thead class="table-secondary text-dark text-center">
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Rol</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users" class="text-center">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.status }}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-light me-1" (click)="verPerfil(user)">Ver</button>
+          <button class="btn btn-sm btn-outline-warning me-1" (click)="editarUsuario(user)">Editar</button>
+          <button class="btn btn-sm btn-outline-danger" (click)="eliminarUsuario(user.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Perfil del usuario seleccionado -->
+  <div *ngIf="usuarioSeleccionado" class="card bg-dark text-white mt-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">Perfil de {{ usuarioSeleccionado.name }}</h5>
+      <p class="card-text"><strong>Correo:</strong> {{ usuarioSeleccionado.email }}</p>
+      <p class="card-text"><strong>Rol:</strong> {{ usuarioSeleccionado.role }}</p>
+      <p class="card-text"><strong>Estado:</strong> {{ usuarioSeleccionado.status }}</p>
+      <button class="btn btn-primary me-2" (click)="editarUsuario(usuarioSeleccionado)">Editar</button>
+      <button class="btn btn-danger" (click)="eliminarUsuario(usuarioSeleccionado.id)">Eliminar</button>
+    </div>
+  </div>
+
+  <!-- Formulario para añadir o editar usuario -->
+  <div *ngIf="mostrarFormulario" class="card bg-light mt-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title text-primary">{{ modoEdicion ? 'Editar usuario' : 'Añadir nuevo usuario' }}</h5>
+      <form (ngSubmit)="guardarUsuario()" #formUsuario="ngForm">
+        <div class="mb-2">
+          <label class="form-label">Nombre</label>
+          <input type="text" [(ngModel)]="usuarioForm.name" name="name" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Correo</label>
+          <input type="email" [(ngModel)]="usuarioForm.email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Rol</label>
+          <select [(ngModel)]="usuarioForm.role" name="role" class="form-select">
+            <option value="user">Usuario</option>
+            <option value="admin">Administrador</option>
+            <option value="empleado">Empleado</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Estado</label>
+          <select [(ngModel)]="usuarioForm.status" name="status" class="form-select">
+            <option value="activo">Activo</option>
+            <option value="suspendido">Suspendido</option>
+          </select>
+        </div>
+
+        <!-- Campo de contraseña -->
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input
+            type="password"
+            [(ngModel)]="usuarioForm.password"
+            name="password"
+            class="form-control"
+            [required]="!modoEdicion"
+            minlength="6"
+            #passwordInput="ngModel"
+            placeholder="{{ modoEdicion ? 'Nueva contraseña (opcional)' : 'Contraseña' }}"
+          >
+          <div *ngIf="passwordInput.invalid && passwordInput.touched" class="text-danger small">
+            La contraseña debe tener al menos 6 caracteres.
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100" [disabled]="formUsuario.invalid">
+          {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+

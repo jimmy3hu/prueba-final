@@ -1,0 +1,25 @@
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">👤 Perfil del Usuario</h4>
+    </div>
+
+    <div class="card-body" *ngIf="usuario; else cargando">
+      <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
+      <p><strong>Correo:</strong> {{ usuario.correo }}</p>
+      <p><strong>Rol:</strong> {{ usuario.rol }}</p>
+      <p><strong>Estado:</strong> 
+        <span [ngClass]="{
+          'text-success': usuario.estado === 'activo',
+          'text-danger': usuario.estado === 'inactivo'
+        }">{{ usuario.estado }}</span>
+      </p>
+    </div>
+
+    <ng-template #cargando>
+      <div class="card-body text-muted">
+        <p>Cargando perfil...</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

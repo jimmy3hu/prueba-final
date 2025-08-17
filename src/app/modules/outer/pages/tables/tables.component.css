@@ -1,0 +1,22 @@
+.myTables {
+  padding-top: 40px;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.btn {
+  border-radius: 20px;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+}
+
+.btn-warning {
+  color: #000;
+}
+
+.table {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}

@@ -1,0 +1,42 @@
+<div class= "container">
+    <div class="col-lg-6 col-md-8 mx-auto">
+        <h2 class="mb-4 text-center" style="color: #ff1493;">Carrito de Compras</h2>
+      </div>
+    <table class= "table table-hover table-bordered shadow-sm align-middle rounded table-dark">
+        <thead class="table-secondary text-dark text-center">
+          <tr>
+            <th>Codigo</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of listaritemsCart; track item.id) {
+            <tr>
+              <td>{{item.id}}</td>
+              <td>{{item.name}}</td>
+              <td>{{item.price}}</td>
+              <td>
+                <button class="btn btn-outline-danger btn-sm me-1" (click)="eliminarUno(item.id)">
+                  <i class="bi bi-dash"></i>
+                </button>
+                {{item.quantity}}
+                <button class="btn btn-outline-success btn-sm ms-1" (click)="aumentarUno(item.id)">
+                  <i class="bi bi-plus"></i>
+                </button>
+              </td>
+              <td>{{item.price * item.quantity}}</td>
+            </tr>
+          }
+        </tbody>
+    </table>
+    <button class="btn btn-outline-success"(click)="vaciarCart()">vaciar cart</button>
+</div>
+<script>
+    function vaciarCart() {
+        localStorage.removeItem('cart');
+        // Additional code to update the cart display can be added here
+    }
+</script>
